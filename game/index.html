@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Coast — Destruction Racing</title>
+<link rel="stylesheet" href="./src/hud.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Cinder Coast 3D racing game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hud-block lap-block">
+      <div class="tiny">LAP</div>
+      <div id="lap" class="big">1<span>/3</span></div>
+      <div id="position" class="pos">P6<span>/6</span></div>
+    </div>
+    <div class="hud-block time-block">
+      <div id="lapTime" class="lap-time">0:00.00</div>
+      <div id="bestLap" class="best-lap">BEST --:--.--</div>
+    </div>
+    <div class="hud-block map-block">
+      <canvas id="minimap" width="176" height="176"></canvas>
+      <div id="trackName" class="track-name">CINDER COAST</div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="damage-block">
+      <div class="dmg-head"><span>DAMAGE</span><span id="damagePct">0%</span></div>
+      <div class="dmg-bar"><i id="damageFill"></i></div>
+      <div class="car-id"><span id="carName">VULCAN GT</span><span id="modeName">3 LAPS · 6 CARS</span></div>
+    </div>
+    <div class="speed-block">
+      <div class="gear" id="gear">1</div>
+      <div class="speed"><span id="speed">0</span><em>KM/H</em></div>
+      <div class="revs"><i id="revsFill"></i></div>
+    </div>
+  </div>
+
+  <div id="notice"></div>
+  <div id="damageFlash"></div>
+  <div id="wrecked" class="hidden"><b>WRECKED</b><span>R · RESTART RACE</span></div>
+  <div class="hint">WASD / ARROWS · SPACE HANDBRAKE · C CAMERA · R RESET · ESC PAUSE</div>
+</div>
+
+<div id="menu">
+  <div class="menu-inner">
+    <div class="brand">MAKEFUN MOTORSPORT PRESENTS</div>
+    <h1>CINDER<span>COAST</span></h1>
+    <div class="tagline">DESTRUCTION RACING · 3 LAPS · 6 CARS</div>
+    <div class="car-picker" id="carPicker"></div>
+    <div class="menu-row">
+      <button id="startBtn" class="cta" disabled>START ENGINE</button>
+      <div class="menu-meta">
+        <div><b>TRACK</b> Cinder Coast Circuit · 2.1 km</div>
+        <div><b>EVENT</b> Coastal Clash · 3 laps</div>
+        <div><b>CONDITIONS</b> Dry · Late afternoon</div>
+      </div>
+    </div>
+    <div class="controls-row">
+      <span><b>W / ↑</b> THROTTLE</span><span><b>S / ↓</b> BRAKE</span><span><b>A D / ← →</b> STEER</span><span><b>SPACE</b> HANDBRAKE</span><span><b>C</b> CAMERA</span><span><b>M</b> MUTE</span>
+    </div>
+    <div class="mouse-note">Mouse: choose your car, press start. Point the cursor at the road to steer with the mouse — click and hold for throttle.</div>
+  </div>
+</div>
+
+<div id="results" class="hidden">
+  <div class="results-card">
+    <div class="res-kicker">CINDER COAST · COASTAL CLASH</div>
+    <h2 id="resTitle">RACE COMPLETE</h2>
+    <div class="res-grid">
+      <div><span>FINISH</span><b id="resPos">P1</b></div>
+      <div><span>TOTAL TIME</span><b id="resTime">0:00.00</b></div>
+      <div><span>BEST LAP</span><b id="resBest">0:00.00</b></div>
+      <div><span>DAMAGE</span><b id="resDamage">0%</b></div>
+    </div>
+    <div id="resStandings" class="res-standings"></div>
+    <button id="againBtn" class="cta">RACE AGAIN</button>
+  </div>
+</div>
+
+<div id="pause" class="hidden">
+  <div class="pause-card">
+    <h2>PAUSED</h2>
+    <p>ESC resumes · R restarts the race · Q returns to the garage</p>
+  </div>
+</div>
+
+<div id="loading"><span>CINDER COAST</span><i></i><b>BUILDING THE CIRCUIT…</b></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

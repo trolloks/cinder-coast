@@ -1,0 +1,6 @@
+[
+  { "name": "1-finish.jpg", "query": "?shot=finish" },
+  { "name": "2-drift.jpg", "query": "?shot=drift" },
+  { "name": "3-pack.jpg", "query": "?shot=pack" },
+  { "name": "4-wreck.jpg", "query": "?shot=wreck" }
+]
