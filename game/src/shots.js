@@ -106,11 +106,11 @@ export function applyShot(name, ctx) {
     crumple(track, damage, player, 13, false);
     player.damage = 68;
     damage.detachPanel(player, 'rearBumper', player.forward.clone().negate(), 26);
-    damage.detachPanel(player, 'rightDoor', player.right, 20);
+    damage.detachPanel(player, 'leftDoor', player.right.clone().negate(), 20);
     const r = player.right.clone();
     const f = player.forward.clone();
     throwPart(damage, 'rearBumper', player.pos.clone().addScaledVector(f, -6).addScaledVector(r, 3.2).setY(player.pos.y + 0.9));
-    throwPart(damage, 'rightDoor', player.pos.clone().addScaledVector(f, 1.4).addScaledVector(r, 3.9).setY(player.pos.y + 1.3));
+    throwPart(damage, 'leftDoor', player.pos.clone().addScaledVector(f, 1.4).addScaledVector(r, -3.9).setY(player.pos.y + 1.3));
     // a tyre-smoke trail off the loaded rear tyres
     const rearL = player.car.root.localToWorld(new THREE.Vector3(-0.85, 0.12, -player.spec.length * 0.32));
     const rearR = player.car.root.localToWorld(new THREE.Vector3(0.85, 0.12, -player.spec.length * 0.32));

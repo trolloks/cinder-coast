@@ -149,7 +149,7 @@ class Race {
     let steer = 0;
     if (keys.has('KeyA') || keys.has('ArrowLeft')) steer += 1;
     if (keys.has('KeyD') || keys.has('ArrowRight')) steer -= 1;
-    if (steer === 0 && mouseActive && performance.now() - lastMouseMove < 2200) {
+    if (steer === 0 && mouseActive && (mouseDown || performance.now() - lastMouseMove < 2200)) {
       steer = Math.max(-1, Math.min(1, ((0.5 - mouseX / window.innerWidth)) * 2.4));
     }
     return { throttle: up ? 1 : 0, brake: down ? 1 : 0, steer, handbrake: keys.has('Space') };
@@ -362,6 +362,7 @@ window.addEventListener('pointerdown', (e) => {
   lastMouseMove = performance.now();
 });
 window.addEventListener('pointerup', () => { mouseDown = false; });
+window.addEventListener('blur', () => { keys.clear(); mouseDown = false; mouseActive = false; });
 window.addEventListener('pointermove', (e) => {
   mouseX = e.clientX;
   if (Math.abs(e.movementX) + Math.abs(e.movementY) > 1) {
