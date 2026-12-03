@@ -146,10 +146,10 @@ class Race {
     const up = keys.has('KeyW') || keys.has('ArrowUp') || mouseDown;
     const down = keys.has('KeyS') || keys.has('ArrowDown');
     let steer = 0;
-    if (keys.has('KeyA') || keys.has('ArrowLeft')) steer -= 1;
-    if (keys.has('KeyD') || keys.has('ArrowRight')) steer += 1;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) steer += 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) steer -= 1;
     if (steer === 0 && mouseActive && performance.now() - lastMouseMove < 2200) {
-      steer = Math.max(-1, Math.min(1, ((mouseX / window.innerWidth) - 0.5) * 2.4));
+      steer = Math.max(-1, Math.min(1, ((0.5 - mouseX / window.innerWidth)) * 2.4));
     }
     return { throttle: up ? 1 : 0, brake: down ? 1 : 0, steer, handbrake: keys.has('Space') };
   }
