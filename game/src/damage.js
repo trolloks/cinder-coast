@@ -17,20 +17,28 @@ export class DamageSystem {
   }
 
   reset() {
-    for (const part of this.parts) {
-      const home = part.mesh.userData.home;
-      this.scene.remove(part.mesh);
-      if (home) {
-        home.parent.add(part.mesh);
-        part.mesh.position.copy(home.position);
-        part.mesh.quaternion.copy(home.quaternion);
-      }
-      part.mesh.userData.detached = false;
-    }
     this.parts.length = 0;
-    if (this.vehicles) for (const v of this.vehicles) {
+    if (!this.vehicles) return;
+    for (const v of this.vehicles) {
+      for (const mesh of Object.values(v.car.panels)) this.reattach(mesh);
+      for (const w of v.car.wheels) this.reattach(w.container);
+      const hull = v.car.hull;
+      const pos = hull.geometry.attributes.position;
+      pos.array.set(hull.userData.base);
+      pos.needsUpdate = true;
+      hull.geometry.computeVertexNormals();
+      hull.geometry.computeBoundingSphere();
       if (v.fireLight) { this.scene.remove(v.fireLight); v.fireLight = null; }
     }
+  }
+
+  reattach(mesh) {
+    const home = mesh.userData.home;
+    if (!home) return;
+    home.parent.add(mesh);
+    mesh.position.copy(home.position);
+    mesh.quaternion.copy(home.quaternion);
+    mesh.userData.detached = false;
   }
 
   register(vehicle) {

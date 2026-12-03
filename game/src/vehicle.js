@@ -288,6 +288,7 @@ export class Vehicle {
 
 /** Resolve one car-to-car contact. Returns true if metal touched. */
 export function collidePair(a, b, damageSystem) {
+  if (Math.abs(b.pos.y - a.pos.y) > 2.5) return false; // cars on different decks do not touch
   const dx = b.pos.x - a.pos.x;
   const dz = b.pos.z - a.pos.z;
   const dist = Math.hypot(dx, dz);
