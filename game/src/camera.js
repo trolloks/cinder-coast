@@ -53,7 +53,7 @@ export class ChaseCamera {
       this.baseFov = this.mode === 2 ? 64 : 58;
     }
     // keep the camera above the road/terrain
-    const near = this.track.nearest(this.desired.x, this.desired.z);
+    const near = this.track.nearest(this.desired.x, this.desired.z, vehicle.pos.y);
     const ground = Math.max(this.track.terrainHeight(this.desired.x, this.desired.z), near.sample.p.y - 1);
     this.desired.y = Math.max(this.desired.y, ground + 1.1);
   }

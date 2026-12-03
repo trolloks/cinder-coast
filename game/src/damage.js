@@ -17,7 +17,16 @@ export class DamageSystem {
   }
 
   reset() {
-    for (const part of this.parts) this.scene.remove(part.mesh);
+    for (const part of this.parts) {
+      const home = part.mesh.userData.home;
+      this.scene.remove(part.mesh);
+      if (home) {
+        home.parent.add(part.mesh);
+        part.mesh.position.copy(home.position);
+        part.mesh.quaternion.copy(home.quaternion);
+      }
+      part.mesh.userData.detached = false;
+    }
     this.parts.length = 0;
     if (this.vehicles) for (const v of this.vehicles) {
       if (v.fireLight) { this.scene.remove(v.fireLight); v.fireLight = null; }
@@ -99,6 +108,7 @@ export class DamageSystem {
     const mesh = car.panels[name];
     if (!mesh || mesh.userData.detached) return;
     car.root.updateMatrixWorld(true);
+    if (!mesh.userData.home) mesh.userData.home = { parent: mesh.parent, position: mesh.position.clone(), quaternion: mesh.quaternion.clone() };
     this.scene.attach(mesh);
     mesh.userData.detached = true;
     const vel = vehicle.velocity.clone().multiplyScalar(0.75);
@@ -121,6 +131,7 @@ export class DamageSystem {
     const car = vehicle.car;
     car.root.updateMatrixWorld(true);
     wheel.attached = false;
+    if (!wheel.container.userData.home) wheel.container.userData.home = { parent: wheel.container.parent, position: wheel.container.position.clone(), quaternion: wheel.container.quaternion.clone() };
     this.scene.attach(wheel.container);
     const vel = vehicle.velocity.clone().multiplyScalar(0.7);
     vel.addScaledVector(worldDir, 3 + severity * 0.12);
@@ -173,7 +184,7 @@ export class DamageSystem {
       part.mesh.rotation.y += part.ang.y * dt;
       part.mesh.rotation.z += part.ang.z * dt;
       const gy = this.track.terrainHeight(part.mesh.position.x, part.mesh.position.z);
-      const road = this.track.nearest(part.mesh.position.x, part.mesh.position.z);
+      const road = this.track.nearest(part.mesh.position.x, part.mesh.position.z, part.mesh.position.y);
       const ground = Math.abs(road.lateral) < this.track.half + 2 ? road.sample.p.y : Math.max(gy, road.sample.p.y - 2);
       if (part.mesh.position.y < ground + 0.12) {
         part.mesh.position.y = ground + 0.12;

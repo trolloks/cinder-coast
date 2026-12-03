@@ -16,7 +16,7 @@ function poseVehicle(track, v, s, lateral, speed, yawOffset = 0, slip = 0) {
   v.steer = yawOffset * 0.4;
   v.throttle = 1;
   v.rpm = 0.55 + Math.min(0.4, speed / 90);
-  v.s = track.raceProgress(v.pos.x, v.pos.z).s;
+  v.s = track.raceProgress(v.pos.x, v.pos.z, v.pos.y).s;
   v.prevS = v.s;
   v.lap = 1;
   v.started = true;
@@ -25,7 +25,7 @@ function poseVehicle(track, v, s, lateral, speed, yawOffset = 0, slip = 0) {
 }
 
 function crumple(track, damage, v, severity, front = true) {
-  v.pos.y = track.nearest(v.pos.x, v.pos.z).sample.p.y;
+  v.pos.y = track.nearest(v.pos.x, v.pos.z, v.pos.y).sample.p.y;
   v.car.root.updateMatrixWorld(true);
   const f = v.forward.clone();
   const r = v.right.clone();

@@ -67,7 +67,7 @@ export class Vehicle {
     this.steer = 0;
     this.throttle = 0;
     this.brake = 0;
-    this.s = this.track.raceProgress(this.pos.x, this.pos.z).s;
+    this.s = this.track.raceProgress(this.pos.x, this.pos.z, this.pos.y).s;
     this.prevS = this.s;
     this.lateral = lateral;
     this.lap = 0;
@@ -146,10 +146,10 @@ export class Vehicle {
     this.speedForward = vf;
     this.speedLateral = vr;
     this.pos.addScaledVector(this.velocity, dt);
-    this.pos.y = this.track.nearest(this.pos.x, this.pos.z).sample.p.y;
+    this.pos.y = this.track.nearest(this.pos.x, this.pos.z, this.pos.y).sample.p.y;
 
     // ---- barrier contact ----
-    const near = this.track.nearest(this.pos.x, this.pos.z);
+    const near = this.track.nearest(this.pos.x, this.pos.z, this.pos.y);
     this.lateral = near.lateral;
     const limit = this.track.wall - 0.62;
     if (Math.abs(near.lateral) > limit) {
@@ -186,7 +186,7 @@ export class Vehicle {
 
     // ---- lap and checkpoints ----
     const wasS = this.prevS;
-    this.s = this.track.raceProgress(this.pos.x, this.pos.z).s;
+    this.s = this.track.raceProgress(this.pos.x, this.pos.z, this.pos.y).s;
     const L = this.track.length;
     const delta = (this.s - wasS + L) % L;
     if (delta < L * 0.5) this.lapDistance += delta;
@@ -218,7 +218,7 @@ export class Vehicle {
 
   updateVisuals(dt) {
     const car = this.car;
-    const ground = this.track.nearest(this.pos.x, this.pos.z).sample.p.y;
+    const ground = this.track.nearest(this.pos.x, this.pos.z, this.pos.y).sample.p.y;
     car.root.position.set(this.pos.x, ground, this.pos.z);
     car.root.rotation.y = this.yaw;
     // body roll and pitch from the tyres, for some weight

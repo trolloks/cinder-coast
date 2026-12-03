@@ -133,6 +133,7 @@ class Race {
     chase.snapTo(this.player);
     document.getElementById('menu').classList.add('hidden');
     document.getElementById('results').classList.add('hidden');
+    document.getElementById('pause').classList.add('hidden');
   }
 
   updatePlaces() {

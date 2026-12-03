@@ -76,18 +76,20 @@ export class Track {
     return this.samples[best].s;
   }
 
-  // index of the sample nearest to a world position
-  nearest(x, z) {
-    let best = 0; let bestD = 1e18;
+  // index of the sample nearest to a world position; y keeps a bridge and the road under it apart
+  nearest(x, z, y) {
+    let best = 0; let bestD = 1e18; let bestFlat = 1e18;
     for (let i = 0; i < this.N; i++) {
       const p = this.samples[i].p;
       const dx = x - p.x; const dz = z - p.z;
-      const d = dx * dx + dz * dz;
-      if (d < bestD) { bestD = d; best = i; }
+      const flat = dx * dx + dz * dz;
+      const dy = y === undefined ? 0 : y - p.y;
+      const d = flat + dy * dy * 4;
+      if (d < bestD) { bestD = d; bestFlat = flat; best = i; }
     }
     const sm = this.samples[best];
     const lateral = (x - sm.p.x) * sm.side.x + (z - sm.p.z) * sm.side.z;
-    return { i: best, sample: sm, lateral, distance: Math.sqrt(bestD) };
+    return { i: best, sample: sm, lateral, distance: Math.sqrt(bestFlat) };
   }
 
   sampleAtS(s) {
@@ -107,8 +109,8 @@ export class Track {
   }
 
   /** distance around the lap, from the finish line, in [0,length) */
-  raceProgress(x, z) {
-    const n = this.nearest(x, z);
+  raceProgress(x, z, y) {
+    const n = this.nearest(x, z, y);
     return { s: (n.sample.s - this.startS + this.length) % this.length, lateral: n.lateral, i: n.i };
   }
 
