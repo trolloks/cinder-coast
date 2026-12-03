@@ -117,12 +117,13 @@ export class Track {
   terrainHeight(x, z) {
     // flattened crest under the road, falling away to coastal benches and the sea
     let bestD = 1e9; let ty = 0; let lowY = Infinity;
+    const carve = this.half + 13;
     for (let i = 0; i < this.N; i += 5) {
       const p = this.samples[i].p;
       const dx = x - p.x; const dz = z - p.z;
       const d = dx * dx + dz * dz;
       if (d < bestD) { bestD = d; ty = p.y; }
-      if (d < 14 * 14 && p.y < lowY) lowY = p.y;
+      if (d < carve * carve && p.y < lowY) lowY = p.y;
     }
     // a lower road passing under a higher one keeps its cutting open
     if (lowY < ty - 4) ty = lowY;

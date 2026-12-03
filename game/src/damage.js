@@ -139,6 +139,7 @@ export class DamageSystem {
     const car = vehicle.car;
     car.root.updateMatrixWorld(true);
     wheel.attached = false;
+    vehicle.wheelDetached = true;
     if (!wheel.container.userData.home) wheel.container.userData.home = { parent: wheel.container.parent, position: wheel.container.position.clone(), quaternion: wheel.container.quaternion.clone() };
     this.scene.attach(wheel.container);
     const vel = vehicle.velocity.clone().multiplyScalar(0.7);
